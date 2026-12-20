@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.pt binary
+firmware/Drivers/** linguist-vendored
+firmware/Core/Inc/*.inc linguist-generated
+firmware/Core/Startup/** linguist-generated
