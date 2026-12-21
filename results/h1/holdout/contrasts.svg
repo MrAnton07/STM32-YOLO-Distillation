@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="162" viewBox="0 0 1000 162">
+<rect width="1000" height="162" fill="#f7fafc"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#163048">
+<text x="20" y="34" font-weight="bold" font-size="21">Мозаики FDDB · Разница F1 при порогах dev, п.п.</text>
+<text x="735" y="34">Среднее [95% ДИ]</text>
+<path d="M270.0 50v77" stroke="#ccd8e1"/>
+<text x="270.0" y="150" text-anchor="middle">-3</text>
+<path d="M710.0 50v77" stroke="#ccd8e1"/>
+<text x="710.0" y="150" text-anchor="middle">6</text>
+<path d="M416.7 50v77" stroke="#6b8394"/>
+<text x="416.7" y="150" text-anchor="middle">0</text>
+<text x="20" y="74">a75 − teacher · 7 зёрен</text>
+<path d="M446.5 69H622.4" stroke="#106f75" stroke-width="3"/>
+<circle cx="531.3" cy="69" r="6" fill="#106f75"/>
+<text x="735" y="74">2.35 [0.61, 4.21]</text>
+<text x="20" y="108">a75 − control · 7 зёрен</text>
+<path d="M357.7 103H490.9" stroke="#385298" stroke-width="3"/>
+<circle cx="423.6" cy="103" r="6" fill="#385298"/>
+<text x="735" y="108">0.14 [-1.21, 1.52]</text>
+</g>
+</svg>

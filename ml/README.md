@@ -104,3 +104,18 @@ PYTHONPATH=ml .venv/bin/python -m unittest discover -s tests -v
 - Оценка проверяет журналы до шага 2600 и фиксирует пороги, выбор и SHA-256 в `run/bplus/selection.json` перед test. Изменение зафиксированного выбора останавливает запуск. Предсказания пишутся в `run/bplus/predictions.json`, экспорт для проверки C — в `run/bplus/export/`. Для повторной оценки с сохранёнными весами и журналами всех запусков пропустите обучение.
 - `bplus_eval.py` и `bplus_report.py` обновляют `results/bplus/`, отчёт также копирует выбранный `state_dict` в [models/bplus.pt](../models/bplus.pt). Он загружается в `student.network()`. Порог берите из `selection.json` по ключу `runs["<winner>-743"]["threshold"]`. Исходные веса и прошивка сохраняются.
 - Для пересчёта таблиц и графиков без данных FDDB, обучения и сборки C выполните только `.venv/bin/python ml/bplus_report.py --from-counts`. Команда проверяет соответствие архива `matched.json.gz` файлу `selection.json` перед перезаписью производных CSV и SVG. После новой оценки сначала создайте актуальный архив командой `.venv/bin/python ml/bplus_report.py`.
+
+## Повторная проверка H1
+
+[Результаты H1 и протокол](../results/h1/README.md). Для пересчёта по готовым архивам выполните из корня проекта только `.venv/bin/python ml/h1_report.py`. Нужны пакеты ML. Скрипт проверяет контрольные суммы архивов, выбор и счётчики, затем обновляет `summary.csv`, `contrasts.csv`, `groups.csv` и `contrasts.svg` в обеих сериях. Данные FDDB, веса и GCC для этого шага не нужны.
+
+Для нового опыта в Linux подготовьте FDDB командами `download.py --student-only` и `fddb.py` из раздела B+. Используйте отдельную копию проекта с пустыми каталогами `run/h1/`, `results/h1/main/` и `results/h1/holdout/`. Сохраните исходные результаты B+ в `results/bplus/`. Мы использовали Python 3.10.12, PyTorch 2.9.1+cpu, NumPy 1.26.4, OpenCV 4.11 и GCC 11.4.0.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python ml/h1_train.py
+.venv/bin/python ml/h1_eval.py
+.venv/bin/python ml/h1_report.py
+```
+
+`h1_train.py` проверяет до 15 пар весов и журналов из `run/bplus/`. Без них он обучит все 111 моделей с нуля. Готовые модели H1 с проверенными файлами пропускаются. Состав повторно использованных моделей и разбиение фиксируются в `run/h1/manifest.json`. Перед оценкой `h1_eval.py` сохраняет выбор по dev в `selection.json` каждой серии. При расхождении с зафиксированным выбором запуск останавливается.

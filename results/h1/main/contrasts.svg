@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="366" viewBox="0 0 1000 366">
+<rect width="1000" height="366" fill="#f7fafc"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#163048">
+<text x="20" y="34" font-weight="bold" font-size="21">Тест FDDB · Разница F1 при порогах dev, п.п.</text>
+<text x="735" y="34">Среднее [95% ДИ]</text>
+<path d="M270.0 50v281" stroke="#ccd8e1"/>
+<text x="270.0" y="354" text-anchor="middle">-4</text>
+<path d="M710.0 50v281" stroke="#ccd8e1"/>
+<text x="710.0" y="354" text-anchor="middle">6</text>
+<path d="M446.0 50v281" stroke="#6b8394"/>
+<text x="446.0" y="354" text-anchor="middle">0</text>
+<text x="20" y="74">a60 − teacher · 10 зёрен</text>
+<path d="M456.1 69H619.7" stroke="#106f75" stroke-width="3"/>
+<circle cx="538.8" cy="69" r="6" fill="#106f75"/>
+<text x="735" y="74">2.11 [0.23, 3.95]</text>
+<text x="20" y="108">a60 − control · 10 зёрен</text>
+<path d="M376.9 103H516.8" stroke="#385298" stroke-width="3"/>
+<circle cx="445.8" cy="103" r="6" fill="#385298"/>
+<text x="735" y="108">-0.00 [-1.57, 1.61]</text>
+<text x="20" y="142">a75 − teacher · 10 зёрен</text>
+<path d="M455.2 137H601.7" stroke="#106f75" stroke-width="3"/>
+<circle cx="529.1" cy="137" r="6" fill="#106f75"/>
+<text x="735" y="142">1.89 [0.21, 3.54]</text>
+<text x="20" y="176">a75 − control · 10 зёрен</text>
+<path d="M380.3 171H494.7" stroke="#385298" stroke-width="3"/>
+<circle cx="436.1" cy="171" r="6" fill="#385298"/>
+<text x="735" y="176">-0.22 [-1.49, 1.11]</text>
+<text x="20" y="210">a60 − teacher · 7 зёрен</text>
+<path d="M483.6 205H653.9" stroke="#106f75" stroke-width="3"/>
+<circle cx="569.0" cy="205" r="6" fill="#106f75"/>
+<text x="735" y="210">2.80 [0.86, 4.73]</text>
+<text x="20" y="244">a60 − control · 7 зёрен</text>
+<path d="M366.4 239H543.2" stroke="#385298" stroke-width="3"/>
+<circle cx="451.8" cy="239" r="6" fill="#385298"/>
+<text x="735" y="244">0.13 [-1.81, 2.21]</text>
+<text x="20" y="278">a75 − teacher · 7 зёрен</text>
+<path d="M449.0 273H620.5" stroke="#106f75" stroke-width="3"/>
+<circle cx="535.8" cy="273" r="6" fill="#106f75"/>
+<text x="735" y="278">2.04 [0.07, 3.97]</text>
+<text x="20" y="312">a75 − control · 7 зёрен</text>
+<path d="M355.0 307H486.7" stroke="#385298" stroke-width="3"/>
+<circle cx="418.6" cy="307" r="6" fill="#385298"/>
+<text x="735" y="312">-0.62 [-2.07, 0.93]</text>
+</g>
+</svg>
