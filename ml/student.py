@@ -33,9 +33,9 @@ def gray(images):
     return np.stack([cv.cvtColor(im, cv.COLOR_BGR2GRAY) for im in images])
 
 
-def batch(images, labels, rng, n=24):
+def augment(images, rng, n=24):
     inputs = np.empty((n, 160, 120), np.uint8)
-    target = np.zeros((n, 5, 20, 15), np.float32)
+    transforms = []
     for i, j in enumerate(rng.integers(len(images), size=n)):
         scale = rng.uniform(0.55, 1.65)
         sx = scale * rng.choice([-1, 1])
@@ -44,10 +44,29 @@ def batch(images, labels, rng, n=24):
         inputs[i] = cv.warpAffine(
             images[j], np.float32([[sx, 0, tx], [0, scale, ty]]), (120, 160)
         )
+        transforms.append((j, sx, scale, tx, ty))
+    x = torch.from_numpy(inputs).unsqueeze(1).float() / 128 - 1
+    gain = torch.rand(n, 1, 1, 1) * 0.5 + 0.75
+    return (gain * x + torch.rand(n, 1, 1, 1) * 0.3 - 0.15).clamp(
+        -1, 1
+    ), transforms
+
+
+def targets(labels, transforms, dual=False):
+    maps = {
+        s: np.zeros((len(transforms), 5, 160 // s, 120 // s), np.float32)
+        for s in ((8, 4) if dual else (8,))
+    }
+    for i, (j, sx, scale, tx, ty) in enumerate(transforms):
         for x, y, w, h, conf in labels[j]:
-            cx = ((x + w / 2) * sx + tx) / 8
-            cy = ((y + h / 2) * scale + ty) / 8
-            if not (0 <= cx < 15 and 0 <= cy < 20 and h * scale >= 8 and w > 0):
+            stride = 4 if dual and h * scale < 16 else 8
+            target = maps[stride]
+            cx = ((x + w / 2) * sx + tx) / stride
+            cy = ((y + h / 2) * scale + ty) / stride
+            if not (
+                0 <= cx < target.shape[3] and 0 <= cy < target.shape[2]
+                and h * scale >= 8 and w > 0
+            ):
                 continue
             u, v = int(cx), int(cy)
             if target[i, 0, v, u] < conf:
@@ -58,11 +77,12 @@ def batch(images, labels, rng, n=24):
                     math.log(w * scale / 24),
                     math.log(h * scale / 24),
                 ]
-    x = torch.from_numpy(inputs).unsqueeze(1).float() / 128 - 1
-    gain = torch.rand(n, 1, 1, 1) * 0.5 + 0.75
-    return (gain * x + torch.rand(n, 1, 1, 1) * 0.3 - 0.15).clamp(
-        -1, 1
-    ), torch.from_numpy(target)
+    return {s: torch.from_numpy(t) for s, t in maps.items()}
+
+
+def batch(images, labels, rng, n=24):
+    inputs, transforms = augment(images, rng, n)
+    return inputs, targets(labels, transforms)[8]
 
 
 def loss(p, t):
