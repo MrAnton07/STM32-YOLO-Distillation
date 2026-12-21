@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
@@ -103,3 +104,19 @@ class ReportTests(unittest.TestCase):
             rows = report.training_log(folder, ["teacher-743", "dual-745"])
             self.assertEqual(len(rows), 4)
             self.assertEqual(rows[-1], dict(model="dual-745", step="200", mean_loss_last_100="3.8"))
+
+    def test_empty_photo_contributes_fp_only_to_global_group(self):
+        matches = [([], 2, 0), ([0], 1, 0)]
+        rows = list(report.groups([[], [32]], matches, matches))
+        totals = {r["scene"]: (r["photos"], r["fp"]) for r in rows if r["size"] == "all"}
+        self.assertEqual(totals, {"all": (2, 3), "single": (1, 1), "group": (0, 0)})
+
+    def test_archive_rejects_changed_run_with_same_winner(self):
+        selection = {"winner": "control", "runs": {"teacher-743": {"sha256": "a"}}}
+        data = {"teacher-743": {"clean": [[[], 1, 0]]}}
+        payload = report.pack_counts(selection, [[]], data)
+        reordered = json.loads(json.dumps(selection, sort_keys=True, indent=2).replace("\n", "\r\n"))
+        self.assertEqual(report.unpack_counts(payload, reordered), ([[]], data))
+        reordered["runs"]["teacher-743"]["sha256"] = "b"
+        with self.assertRaisesRegex(ValueError, "selection"):
+            report.unpack_counts(payload, reordered)

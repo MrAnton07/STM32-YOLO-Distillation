@@ -3,6 +3,7 @@
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import shutil
 from itertools import product
@@ -100,10 +101,13 @@ def groups(heights, yolo, model):
                    for indices, a, b in zip(refs, yolo, model, strict=True))
         # A false positive has no matched reference height.
         fp = near = None
+        photos = sum(map(bool, refs))
         if size == "all":
-            fp = sum(m[1] for indices, m in zip(refs, model) if indices)
-            near = sum(m[2] for indices, m in zip(refs, model) if indices)
-        yield dict(scene=scene, size=size, photos=sum(map(bool, refs)), faces=faces,
+            frames = [m for indices, m in zip(refs, model) if scene == "all" or indices]
+            photos = len(frames)
+            fp = sum(m[1] for m in frames)
+            near = sum(m[2] for m in frames)
+        yield dict(scene=scene, size=size, photos=photos, faces=faces,
                    tp=tp, fp=fp, near=near, recall=tp / faces if faces else np.nan, both=both,
                    yolo_only=teacher - both, model_only=tp - both,
                    neither=faces - teacher - tp + both)
@@ -273,6 +277,23 @@ def training_log(folder, runs):
     return rows
 
 
+def selection_digest(selection):
+    raw = json.dumps(selection, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def pack_counts(selection, heights, data):
+    payload = dict(selection_sha256=selection_digest(selection), heights=heights, matches=data)
+    return gzip.compress(json.dumps(payload, separators=(",", ":")).encode(), mtime=0)
+
+
+def unpack_counts(raw, selection):
+    payload = json.loads(gzip.decompress(raw))
+    if not isinstance(payload, dict) or payload.get("selection_sha256") != selection_digest(selection):
+        raise ValueError("Counts do not match selection.json. Run bplus_report.py without --from-counts.")
+    return payload["heights"], payload["matches"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--from-counts", action="store_true")
@@ -282,7 +303,7 @@ def main():
     chosen = f"{winner}-743"
     archive = RESULTS / "matched.json.gz"
     if args.from_counts:
-        heights, data = json.loads(gzip.decompress(archive.read_bytes()))
+        heights, data = unpack_counts(archive.read_bytes(), selection)
     else:
         source = OUT / f"{chosen}.pt"
         if sha256(source) != selection["runs"][chosen]["sha256"]:
@@ -307,8 +328,7 @@ def main():
     for name, svg in figures(result, winner).items():
         (RESULTS / f"{name}.svg").write_text(svg, encoding="utf-8")
     if not args.from_counts:
-        raw = json.dumps([heights, data], separators=(",", ":")).encode()
-        archive.write_bytes(gzip.compress(raw, mtime=0))
+        archive.write_bytes(pack_counts(selection, heights, data))
         shutil.copyfile(source, "models/bplus.pt")
 
 
