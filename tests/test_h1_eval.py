@@ -77,8 +77,9 @@ class H1EvaluationTests(unittest.TestCase):
                 row, = csv.DictReader(stream)
             self.assertEqual([row[k] for k in ("tp", "fp", "fn", "near")], ["1"] * 4)
             choice["runs"]["a75-746"]["threshold"] = .4
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "selection.json") as error:
                 bplus_report.unpack_counts(archive.read_bytes(), choice)
+            self.assertNotIn("bplus_report.py", str(error.exception))
 
     def test_bplus_difference_fails_only_for_reused_weights(self):
         row = dict(model="teacher-743", condition="clean", threshold=.4,

@@ -290,7 +290,7 @@ def pack_counts(selection, heights, data):
 def unpack_counts(raw, selection):
     payload = json.loads(gzip.decompress(raw))
     if not isinstance(payload, dict) or payload.get("selection_sha256") != selection_digest(selection):
-        raise ValueError("Counts do not match selection.json. Run bplus_report.py without --from-counts.")
+        raise ValueError("Counts do not match selection.json. Restore both files from the same run.")
     return payload["heights"], payload["matches"]
 
 
