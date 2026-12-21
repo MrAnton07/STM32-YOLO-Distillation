@@ -16,7 +16,8 @@ import student
 NAMES = ("teacher", "a25", "a50", "a75", "control", "flat", "square", "sqrt", "dual")
 SEEDS = (743, 744, 745)
 OUT = Path("run/bplus")
-ALPHA = {"a25": 0.25, "a50": 0.5, "a75": 0.75, "control": 1}
+ALPHA = {"teacher": 0, "a25": 0.25, "a50": 0.5, "a60": 0.6, "a70": 0.7,
+         "a75": 0.75, "a80": 0.8, "a90": 0.9, "control": 1}
 
 
 class Dual(nn.Module):
@@ -53,6 +54,8 @@ def outputs(model, x):
 
 
 def objective(name, p, transforms, teacher, gt):
+    if name not in ALPHA and name not in ("dual", "flat", "square", "sqrt"):
+        raise ValueError(f"Unknown training variant {name}")
     alpha = ALPHA.get(name, 0)
     if alpha:
         gt_loss = student.loss(p[8], student.targets(gt, transforms)[8])
