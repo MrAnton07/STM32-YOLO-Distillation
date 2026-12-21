@@ -18,7 +18,6 @@ def arr(f, kind, name, x):
     print("};", file=f)
 
 
-@torch.no_grad()
 def main():
     import argparse
 
@@ -36,11 +35,13 @@ def main():
             weights_only=True,
         )
     )
-    net.eval()
-    x = (
-        torch.from_numpy(gray(np.load("run/train.npy")[:128])).float()[:, None] / 128
-        - 1
-    )
+    export(net.eval(), out)
+
+
+@torch.no_grad()
+def export(net, out):
+    train = np.load("run/train.npy", mmap_mode="r")
+    x = torch.from_numpy(gray(train[:128])).float()[:, None] / 128 - 1
     for fp in [False, True]:
         with open(out / ("student_" + ("fp32" if fp else "int8") + ".inc"), "w") as f:
             scale = 1 / 128
