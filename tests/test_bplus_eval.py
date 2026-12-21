@@ -52,8 +52,21 @@ class EvaluationTests(unittest.TestCase):
         self.assertFalse(ev.suppress([0, 0, 13, 10, 1], [7, 0, 13, 10, 1]))
         self.assertTrue(ev.suppress([0, 0, 13, 10, 1], [6.5, 0, 13, 10, 1]))
 
+    def test_sweep_matches_direct_decode_at_rounded_sigmoid_boundary(self):
+        refs = [[[0, 0, 16, 16]]]
+        raw = grid(8)
+        for logit in (-1e-8, 0, 1e-8):
+            raw[0, 0, 0] = logit
+            x = torch.from_numpy(raw[None])
+            sweep = ev.tune(torch.nn.Identity(), x, refs)
+            for threshold, score in sweep["scores"].items():
+                boxes = ev.decode({8: raw}, float(threshold))
+                self.assertEqual(score, ev.benchmark.evaluate([boxes], refs)["f1"])
+
     def test_lowest_threshold_and_first_configuration_win_ties(self):
-        best = ev.tune([[[1, 1, 3, 3, 0.6]]], [[[1, 1, 3, 3]]])
+        raw = grid(8)
+        raw[0, 0, 0] = 0.5
+        best = ev.tune(torch.nn.Identity(), torch.from_numpy(raw[None]), [[[0, 0, 16, 16]]])
         self.assertEqual(best["threshold"], 0.05)
         self.assertEqual(best["scores"]["0.6"], 1)
         self.assertEqual(best["scores"]["0.65"], 0)

@@ -47,10 +47,14 @@ def suppress(a, b):
     return intersection > 0.3 * (w * h + s * t - intersection)
 
 
-def decode(grids, threshold):
-    """Match decode_student, using exclusive right/bottom corners before scaling."""
+def logit_cutoff(threshold):
     t = np.float32(threshold)
-    limit = np.float32(math.log(t / (np.float32(1) - t)))
+    return np.float32(math.log(t / (np.float32(1) - t)))
+
+
+def decode(grids, threshold, *, logits=False):
+    """Match decode_student, using exclusive right/bottom corners before scaling."""
+    limit = logit_cutoff(threshold)
     candidates = []
     for stride, raw in grids.items():
         rows, cols = np.nonzero(raw[0] >= limit)
@@ -66,7 +70,7 @@ def decode(grids, threshold):
         right, bottom = math.ceil(min(240, cx + w)), math.ceil(min(320, cy + h))
         if right - left < 2 or bottom - top < 2:
             continue
-        score = float(np.float32(1) / (np.float32(1) + np.exp(-logit)))
+        score = float(logit) if logits else float(np.float32(1) / (np.float32(1) + np.exp(-logit)))
         box = [left / 2, top / 2, (right - left) / 2, (bottom - top) / 2, score]
         if not any(suppress(box, b) for b in kept):
             kept.append(box)
@@ -76,12 +80,13 @@ def decode(grids, threshold):
 
 
 @torch.inference_mode()
-def predict(model, x, threshold):
+def predict(model, x, threshold, *, logits=False):
     predictions = []
     for batch in x.split(24):
         grids = {s: p.numpy() for s, p in outputs(model, batch).items()}
         for i in range(len(batch)):
-            predictions.append(decode({s: p[i] for s, p in grids.items()}, threshold))
+            raw = {s: p[i] for s, p in grids.items()}
+            predictions.append(decode(raw, threshold, logits=logits))
     return predictions
 
 
@@ -107,8 +112,10 @@ def cost(model):
     )
 
 
-def tune(pred, refs):
-    scores = {str(i / 100): benchmark.evaluate(pred, refs, i / 100)["f1"]
+def tune(model, x, refs):
+    # Greedy NMS keeps the same prefix at higher cutoffs. Sigmoid rounding loses ties.
+    pred = predict(model, x, 0.05, logits=True)
+    scores = {str(i / 100): benchmark.evaluate(pred, refs, logit_cutoff(i / 100))["f1"]
               for i in range(5, 91, 5)}
     best = max(scores, key=scores.get)
     return dict(threshold=float(best), f1=scores[best], scores=scores)
@@ -158,7 +165,7 @@ def select():
             key = f"{name}-{seed}"
             check_log(OUT / f"{key}.csv")
             model = load_model(name, seed, OUT)
-            run = tune(predict(model, x, 0.05), refs)
+            run = tune(model, x, refs)
             runs[key] = dict(**run, sha256=sha256(OUT / f"{key}.pt"))
             print(key, run["threshold"], run["f1"], flush=True)
         means[name] = sum(runs[f"{name}-{s}"]["f1"] for s in SEEDS) / len(SEEDS)
