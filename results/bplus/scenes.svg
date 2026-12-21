@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="332" viewBox="0 0 1000 332">
+<rect width="1000" height="332" fill="#f7fafc"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#163048">
+<text x="20" y="34" font-weight="bold" font-size="21">H6  ·  Полнота teacher минус полнота control, п.п.</text>
+<text x="735" y="34">Среднее [95% ДИ]</text>
+<path d="M270.0 50v247" stroke="#ccd8e1"/>
+<text x="270.0" y="320" text-anchor="middle">-9</text>
+<path d="M710.0 50v247" stroke="#ccd8e1"/>
+<text x="710.0" y="320" text-anchor="middle">3</text>
+<path d="M600.0 50v247" stroke="#6b8394"/>
+<text x="600.0" y="320" text-anchor="middle">0</text>
+<text x="20" y="74">Все</text>
+<path d="M381.0 69H529.8" stroke="#106f75" stroke-width="3"/>
+<circle cx="455.7" cy="69" r="6" fill="#106f75"/>
+<text x="735" y="74">-3.94 [-5.97, -1.91]</text>
+<text x="20" y="108">До 16 пикс.</text>
+<path d="M486.3 103H600.0" stroke="#385298" stroke-width="3"/>
+<circle cx="558.6" cy="103" r="6" fill="#385298"/>
+<text x="735" y="108">-1.13 [-3.10, 0.00]</text>
+<text x="20" y="142">От 16 до 32 пикс.</text>
+<path d="M356.8 137H615.8" stroke="#106f75" stroke-width="3"/>
+<circle cx="484.3" cy="137" r="6" fill="#106f75"/>
+<text x="735" y="142">-3.16 [-6.63, 0.43]</text>
+<text x="20" y="176">От 32 пикс.</text>
+<path d="M318.6 171H518.0" stroke="#385298" stroke-width="3"/>
+<circle cx="420.9" cy="171" r="6" fill="#385298"/>
+<text x="735" y="176">-4.88 [-7.68, -2.24]</text>
+<text x="20" y="210">Одиночные</text>
+<path d="M397.6 205H657.9" stroke="#106f75" stroke-width="3"/>
+<circle cx="529.5" cy="205" r="6" fill="#106f75"/>
+<text x="735" y="210">-1.92 [-5.52, 1.58]</text>
+<text x="20" y="244">Групповые</text>
+<path d="M334.3 239H514.2" stroke="#385298" stroke-width="3"/>
+<circle cx="425.8" cy="239" r="6" fill="#385298"/>
+<text x="735" y="244">-4.75 [-7.25, -2.34]</text>
+<text x="20" y="278">Групповые − одиночные</text>
+<path d="M340.5 273H652.9" stroke="#106f75" stroke-width="3"/>
+<circle cx="496.4" cy="273" r="6" fill="#106f75"/>
+<text x="735" y="278">-2.83 [-7.08, 1.44]</text>
+</g>
+</svg>

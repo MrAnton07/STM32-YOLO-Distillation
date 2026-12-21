@@ -1,6 +1,6 @@
 # Обучение и оценка
 
-Все команды выполняются в PowerShell из корня проекта. Для запуска готовой прошивки эти шаги можно пропустить.
+Команды выполняются из корня проекта в PowerShell, кроме указанного ниже примера для Linux. Для запуска готовой прошивки эти шаги можно пропустить.
 
 Готовые веса и порядок повторной оценки без обучения приведены в [описании моделей](../models/README.md).
 
@@ -84,3 +84,23 @@ New-Item -ItemType Directory -Force run/base | Out-Null
 ## Перенос после переобучения
 
 Сравните результаты, скопируйте `run/student_int8.inc` и `run/student_fp32.inc` в `firmware/Core/Inc/` и проверьте `STUDENT_THRESHOLD` в `detector_config.h` по `run/metrics.json` или `run/student_metrics.json`. Выполните Clean и Release в CubeIDE. Для повторной сборки точной версии из эксперимента оставьте включённые в репозиторий веса. Даже при фиксированном seed вычисления могут зависеть от CPU и версий библиотек.
+
+## Исследование B+ на ПК
+
+[Результаты и ограничения](../results/bplus/README.md). Потребуются Python 3.10, пакеты из раздела об окружении и GCC. Команды для Linux из корня проекта в подготовленном окружении. Для Windows используйте соответствующий интерпретатор PowerShell. Если FDDB уже подготовлен, начните с `bplus_train.py`. Для этого сравнения достаточно встроенной YuNet после подгонки.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python ml/download.py --student-only
+.venv/bin/python ml/fddb.py
+.venv/bin/python ml/bplus_train.py --threads 1
+.venv/bin/python ml/bplus_eval.py
+.venv/bin/python ml/bplus_report.py
+PYTHONPATH=ml .venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python results/check.py
+```
+
+- Обучение создаёт 27 пар `.pt` и `.csv` в `run/bplus/`. Допустим параллельный запуск с непересекающимися комбинациями `--names` и `--seeds`. Готовые веса пропускаются. Для нового опыта используйте пустой `run/bplus/`. Один поток PyTorch на процесс может дать другие результаты, чем пять потоков исходного обучения.
+- Оценка проверяет журналы до шага 2600 и фиксирует пороги, выбор и SHA-256 в `run/bplus/selection.json` перед test. Изменение зафиксированного выбора останавливает запуск. Предсказания пишутся в `run/bplus/predictions.json`, экспорт для проверки C — в `run/bplus/export/`. Для повторной оценки с сохранёнными весами и журналами всех запусков пропустите обучение.
+- `bplus_eval.py` и `bplus_report.py` обновляют `results/bplus/`, отчёт также копирует выбранный `state_dict` в [models/bplus.pt](../models/bplus.pt). Он загружается в `student.network()`. Порог берите из `selection.json` по ключу `runs["<winner>-743"]["threshold"]`. Исходные веса и прошивка сохраняются.
+- Для пересчёта таблиц и графиков без данных FDDB, обучения и сборки C выполните только `.venv/bin/python ml/bplus_report.py --from-counts`. Команда читает опубликованные `matched.json.gz` и `selection.json` и перезаписывает производные CSV и SVG.

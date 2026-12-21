@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="468" viewBox="0 0 1000 468">
+<rect width="1000" height="468" fill="#f7fafc"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#163048">
+<text x="20" y="34" font-weight="bold" font-size="21">H1–H3  ·  Разница F1 на чистом входе, п.п.</text>
+<text x="735" y="34">Среднее [95% ДИ]</text>
+<path d="M270.0 50v383" stroke="#ccd8e1"/>
+<text x="270.0" y="456" text-anchor="middle">-4</text>
+<path d="M710.0 50v383" stroke="#ccd8e1"/>
+<text x="710.0" y="456" text-anchor="middle">5</text>
+<path d="M465.6 50v383" stroke="#6b8394"/>
+<text x="465.6" y="456" text-anchor="middle">0</text>
+<text x="20" y="74">H1   teacher − control</text>
+<path d="M327.6 69H519.2" stroke="#106f75" stroke-width="3"/>
+<circle cx="425.0" cy="69" r="6" fill="#106f75"/>
+<text x="735" y="74">-0.83 [-2.82, 1.10]</text>
+<text x="20" y="108">H1   a25 − teacher</text>
+<path d="M408.4 103H567.3" stroke="#385298" stroke-width="3"/>
+<circle cx="485.4" cy="103" r="6" fill="#385298"/>
+<text x="735" y="108">0.41 [-1.17, 2.08]</text>
+<text x="20" y="142">H1   a25 − control</text>
+<path d="M364.9 137H524.3" stroke="#106f75" stroke-width="3"/>
+<circle cx="444.9" cy="137" r="6" fill="#106f75"/>
+<text x="735" y="142">-0.42 [-2.06, 1.20]</text>
+<text x="20" y="176">H1   a50 − teacher</text>
+<path d="M420.8 171H588.6" stroke="#385298" stroke-width="3"/>
+<circle cx="503.6" cy="171" r="6" fill="#385298"/>
+<text x="735" y="176">0.78 [-0.92, 2.52]</text>
+<text x="20" y="210">H1   a50 − control</text>
+<path d="M392.2 205H532.6" stroke="#106f75" stroke-width="3"/>
+<circle cx="463.1" cy="205" r="6" fill="#106f75"/>
+<text x="735" y="210">-0.05 [-1.50, 1.37]</text>
+<text x="20" y="244">H1   a75 − teacher</text>
+<path d="M453.2 239H628.8" stroke="#385298" stroke-width="3"/>
+<circle cx="540.5" cy="239" r="6" fill="#385298"/>
+<text x="735" y="244">1.53 [-0.25, 3.34]</text>
+<text x="20" y="278">H1   a75 − control</text>
+<path d="M433.4 273H566.9" stroke="#106f75" stroke-width="3"/>
+<circle cx="500.0" cy="273" r="6" fill="#106f75"/>
+<text x="735" y="278">0.70 [-0.66, 2.07]</text>
+<text x="20" y="312">H2   flat − teacher</text>
+<path d="M351.8 307H471.0" stroke="#385298" stroke-width="3"/>
+<circle cx="410.1" cy="307" r="6" fill="#385298"/>
+<text x="735" y="312">-1.13 [-2.33, 0.11]</text>
+<text x="20" y="346">H2   square − teacher</text>
+<path d="M347.1 341H482.1" stroke="#106f75" stroke-width="3"/>
+<circle cx="413.8" cy="341" r="6" fill="#106f75"/>
+<text x="735" y="346">-1.06 [-2.42, 0.34]</text>
+<text x="20" y="380">H2   sqrt − teacher</text>
+<path d="M350.7 375H498.4" stroke="#385298" stroke-width="3"/>
+<circle cx="426.1" cy="375" r="6" fill="#385298"/>
+<text x="735" y="380">-0.81 [-2.35, 0.67]</text>
+<text x="20" y="414">H3   dual − teacher</text>
+<path d="M446.3 409H608.1" stroke="#106f75" stroke-width="3"/>
+<circle cx="526.7" cy="409" r="6" fill="#106f75"/>
+<text x="735" y="414">1.25 [-0.39, 2.92]</text>
+</g>
+</svg>

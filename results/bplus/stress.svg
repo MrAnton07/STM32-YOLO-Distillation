@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="536" viewBox="0 0 1000 536">
+<rect width="1000" height="536" fill="#f7fafc"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#163048">
+<text x="20" y="34" font-weight="bold" font-size="21">H4  ·  Падение F1 у teacher минус падение у control, п.п.</text>
+<text x="735" y="34">Среднее [95% ДИ]</text>
+<path d="M270.0 50v451" stroke="#ccd8e1"/>
+<text x="270.0" y="524" text-anchor="middle">-4</text>
+<path d="M710.0 50v451" stroke="#ccd8e1"/>
+<text x="710.0" y="524" text-anchor="middle">11</text>
+<path d="M387.3 50v451" stroke="#6b8394"/>
+<text x="387.3" y="524" text-anchor="middle">0</text>
+<text x="20" y="74">noise10</text>
+<path d="M381.8 69H477.4" stroke="#106f75" stroke-width="3"/>
+<circle cx="429.9" cy="69" r="6" fill="#106f75"/>
+<text x="735" y="74">1.45 [-0.19, 3.07]</text>
+<text x="20" y="108">noise25</text>
+<path d="M498.7 103H664.1" stroke="#385298" stroke-width="3"/>
+<circle cx="581.5" cy="103" r="6" fill="#385298"/>
+<text x="735" y="108">6.62 [3.80, 9.44]</text>
+<text x="20" y="142">blur0.8</text>
+<path d="M332.9 137H449.7" stroke="#106f75" stroke-width="3"/>
+<circle cx="391.1" cy="137" r="6" fill="#106f75"/>
+<text x="735" y="142">0.13 [-1.85, 2.13]</text>
+<text x="20" y="176">blur1.6</text>
+<path d="M341.8 171H528.9" stroke="#385298" stroke-width="3"/>
+<circle cx="434.5" cy="171" r="6" fill="#385298"/>
+<text x="735" y="176">1.61 [-1.55, 4.83]</text>
+<text x="20" y="210">motion5</text>
+<path d="M352.2 205H500.1" stroke="#106f75" stroke-width="3"/>
+<circle cx="426.5" cy="205" r="6" fill="#106f75"/>
+<text x="735" y="210">1.34 [-1.20, 3.84]</text>
+<text x="20" y="244">motion9</text>
+<path d="M322.9 239H539.6" stroke="#385298" stroke-width="3"/>
+<circle cx="433.3" cy="239" r="6" fill="#385298"/>
+<text x="735" y="244">1.57 [-2.20, 5.19]</text>
+<text x="20" y="278">brightness-30</text>
+<path d="M370.8 273H452.6" stroke="#106f75" stroke-width="3"/>
+<circle cx="412.0" cy="273" r="6" fill="#106f75"/>
+<text x="735" y="278">0.84 [-0.56, 2.23]</text>
+<text x="20" y="312">brightness-60</text>
+<path d="M371.0 307H485.0" stroke="#385298" stroke-width="3"/>
+<circle cx="428.2" cy="307" r="6" fill="#385298"/>
+<text x="735" y="312">1.39 [-0.56, 3.33]</text>
+<text x="20" y="346">contrast0.75</text>
+<path d="M356.5 341H443.4" stroke="#106f75" stroke-width="3"/>
+<circle cx="400.4" cy="341" r="6" fill="#106f75"/>
+<text x="735" y="346">0.45 [-1.05, 1.91]</text>
+<text x="20" y="380">contrast0.50</text>
+<path d="M366.4 375H494.9" stroke="#385298" stroke-width="3"/>
+<circle cx="430.7" cy="375" r="6" fill="#385298"/>
+<text x="735" y="380">1.48 [-0.71, 3.67]</text>
+<text x="20" y="414">down2</text>
+<path d="M300.2 409H419.0" stroke="#106f75" stroke-width="3"/>
+<circle cx="359.4" cy="409" r="6" fill="#106f75"/>
+<text x="735" y="414">-0.95 [-2.97, 1.08]</text>
+<text x="20" y="448">down4</text>
+<path d="M367.1 443H571.4" stroke="#385298" stroke-width="3"/>
+<circle cx="468.6" cy="443" r="6" fill="#385298"/>
+<text x="735" y="448">2.77 [-0.69, 6.28]</text>
+<text x="20" y="482">Среднее по 12 условиям</text>
+<path d="M385.3 477H479.4" stroke="#106f75" stroke-width="3"/>
+<circle cx="433.0" cy="477" r="6" fill="#106f75"/>
+<text x="735" y="482">1.56 [-0.07, 3.14]</text>
+</g>
+</svg>

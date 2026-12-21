@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="298" viewBox="0 0 1000 298">
+<rect width="1000" height="298" fill="#f7fafc"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#163048">
+<text x="20" y="34" font-weight="bold" font-size="21">H5  ·  F1 при изменении разрядности весов control, %</text>
+<text x="735" y="34">Среднее [95% ДИ]</text>
+<path d="M270.0 50v213" stroke="#6b8394"/>
+<text x="270.0" y="286" text-anchor="middle">0</text>
+<path d="M710.0 50v213" stroke="#ccd8e1"/>
+<text x="710.0" y="286" text-anchor="middle">79</text>
+<text x="20" y="74">32 бит</text>
+<path d="M655.0 69H701.1" stroke="#106f75" stroke-width="3"/>
+<circle cx="678.0" cy="69" r="6" fill="#106f75"/>
+<text x="735" y="74">73.25 [69.12, 77.40]</text>
+<text x="20" y="108">16 бит</text>
+<path d="M655.0 103H701.1" stroke="#385298" stroke-width="3"/>
+<circle cx="678.0" cy="103" r="6" fill="#385298"/>
+<text x="735" y="108">73.25 [69.12, 77.40]</text>
+<text x="20" y="142">8 бит</text>
+<path d="M654.8 137H701.2" stroke="#106f75" stroke-width="3"/>
+<circle cx="677.8" cy="137" r="6" fill="#106f75"/>
+<text x="735" y="142">73.22 [69.09, 77.41]</text>
+<text x="20" y="176">6 бит</text>
+<path d="M653.6 171H699.5" stroke="#385298" stroke-width="3"/>
+<circle cx="676.5" cy="171" r="6" fill="#385298"/>
+<text x="735" y="176">72.98 [68.87, 77.11]</text>
+<text x="20" y="210">4 бит</text>
+<path d="M628.4 205H675.8" stroke="#106f75" stroke-width="3"/>
+<circle cx="651.9" cy="205" r="6" fill="#106f75"/>
+<text x="735" y="210">68.56 [64.36, 72.86]</text>
+<text x="20" y="244">2 бит</text>
+<path d="M276.1 239H283.2" stroke="#385298" stroke-width="3"/>
+<circle cx="279.4" cy="239" r="6" fill="#385298"/>
+<text x="735" y="244">1.69 [1.10, 2.37]</text>
+</g>
+</svg>

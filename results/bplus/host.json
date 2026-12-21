@@ -1,0 +1,20 @@
+{
+  "published-743": {
+    "threshold": 0.4,
+    "int8_identical": true,
+    "count_frames": 0,
+    "coordinate_frames": 0,
+    "score_frames": 203,
+    "max_coordinate_delta": 0,
+    "max_score_delta": 3.5762786865234375e-07
+  },
+  "control-743": {
+    "threshold": 0.35,
+    "int8_identical": true,
+    "count_frames": 0,
+    "coordinate_frames": 0,
+    "score_frames": 238,
+    "max_coordinate_delta": 0,
+    "max_score_delta": 4.172325134277344e-07
+  }
+}
