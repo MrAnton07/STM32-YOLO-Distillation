@@ -12,6 +12,7 @@ import bplus_train as bp
 class TrainingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.addClassCleanup(torch.set_num_threads, torch.get_num_threads())
         torch.set_num_threads(1)
         cls.images = np.arange(2 * 160 * 120, dtype=np.uint8).reshape(2, 160, 120)
         cls.teacher = [[[40, 60, 15, 12, 0.5]], [[42, 57, 20, 20, 0.75]]]
